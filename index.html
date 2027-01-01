@@ -5,106 +5,460 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#315b3c">
   <title>Kamera Absensi SMAI</title>
+
   <style>
-    :root{color-scheme:light;--green:#315b3c;--green2:#47734f;--pale:#edf4ec;--ink:#203126;--muted:#647468;--line:#d8e4d8}
+    :root{
+      color-scheme:light;
+      --green:#315b3c;
+      --green2:#47734f;
+      --pale:#edf4ec;
+      --ink:#203126;
+      --muted:#647468;
+      --line:#d8e4d8
+    }
+
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#e7f0e5,#f7faf6 58%,#dce9dc);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:20px}
-    main{width:min(100%,560px);background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 36px rgba(34,65,42,.10)}
-    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}.mark{width:44px;height:44px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}.brand strong{display:block;font-size:17px}.brand span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-    h1{font-size:21px;margin:0 0 8px}p{line-height:1.5;color:var(--muted);font-size:14px;margin:0 0 16px}
-    .camera{display:none;background:#17251b;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin:16px 0;position:relative}.camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-    .status{padding:12px 14px;border-radius:11px;background:var(--pale);color:var(--green);font-size:14px;line-height:1.45;margin:16px 0}
-    button{width:100%;border:0;border-radius:11px;padding:14px 16px;background:var(--green);color:white;font-size:15px;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}button.secondary{background:#e7eee7;color:var(--green);margin-top:9px}
-    .small{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Arial,sans-serif;
+      background:linear-gradient(145deg,#e7f0e5,#f7faf6 58%,#dce9dc);
+      color:var(--ink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px
+    }
+
+    main{
+      width:min(100%,560px);
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:0 12px 36px rgba(34,65,42,.10)
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px
+    }
+
+    .mark{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:var(--green);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:19px
+    }
+
+    .brand strong{display:block;font-size:17px}
+    .brand span{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:3px
+    }
+
+    h1{font-size:21px;margin:0 0 8px}
+    p{
+      line-height:1.5;
+      color:var(--muted);
+      font-size:14px;
+      margin:0 0 16px
+    }
+
+    .camera{
+      display:none;
+      background:#17251b;
+      border-radius:14px;
+      overflow:hidden;
+      aspect-ratio:4/3;
+      margin:16px 0;
+      position:relative
+    }
+
+    .camera video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scaleX(-1)
+    }
+
+    .status{
+      padding:12px 14px;
+      border-radius:11px;
+      background:var(--pale);
+      color:var(--green);
+      font-size:14px;
+      line-height:1.45;
+      margin:16px 0
+    }
+
+    button{
+      width:100%;
+      border:0;
+      border-radius:11px;
+      padding:14px 16px;
+      background:var(--green);
+      color:white;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer
+    }
+
+    button:disabled{opacity:.55;cursor:wait}
+
+    button.secondary{
+      background:#e7eee7;
+      color:var(--green);
+      margin-top:9px
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:14px;
+      text-align:center
+    }
   </style>
 </head>
+
 <body>
 <main>
-  <div class="brand"><div class="mark">S</div><div><strong>Sistem Adm SMAI</strong><span>Halaman pemindaian wajah</span></div></div>
+
+  <div class="brand">
+    <div class="mark">S</div>
+    <div>
+      <strong>Sistem Adm SMAI</strong>
+      <span>Halaman pemindaian wajah</span>
+    </div>
+  </div>
+
   <h1>Kamera Absensi Wajah</h1>
-  <p>Halaman ini hanya mengambil satu template numerik dari wajah. Foto atau rekaman kamera tidak disimpan.</p>
-  <div id="status" class="status">Menghubungkan halaman kamera dengan Portal Guru...</div>
-  <div id="camera" class="camera"><video id="video" autoplay muted playsinline></video></div>
-  <button id="start" type="button" disabled>Mulai Pemindaian</button>
-  <button id="cancel" class="secondary" type="button">Tutup Halaman Kamera</button>
-  <div class="small">Gunakan kamera dengan pencahayaan cukup dan posisikan wajah di tengah.</div>
+
+  <p>
+    Halaman ini hanya mengambil satu template numerik dari wajah.
+    Foto atau rekaman kamera tidak disimpan.
+  </p>
+
+  <div id="status" class="status">
+    Menghubungkan halaman kamera dengan Portal Guru...
+  </div>
+
+  <div id="camera" class="camera">
+    <video id="video" autoplay muted playsinline></video>
+  </div>
+
+  <button id="start" type="button" disabled>
+    Mulai Pemindaian
+  </button>
+
+  <button id="cancel" class="secondary" type="button">
+    Tutup Halaman Kamera
+  </button>
+
+  <div class="small">
+    Gunakan kamera dengan pencahayaan cukup dan posisikan wajah di tengah.
+  </div>
+
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
 <script>
 (function(){
   'use strict';
-  const CHANNEL='SMAI_FACE_BRIDGE_V1';
-  const MODEL_URL='https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
-  const statusEl=document.getElementById('status');
-  const startBtn=document.getElementById('start');
-  const cancelBtn=document.getElementById('cancel');
-  const cameraEl=document.getElementById('camera');
-  const video=document.getElementById('video');
-  let nonce=null, parentOrigin=null, purpose=null, busy=false, stream=null, modelsReady=false, modelPromise=null, finished=false;
 
-  function setStatus(message){statusEl.textContent=message;}
-  function stopCamera(){if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}video.srcObject=null;cameraEl.style.display='none';}
-  function send(type,extra){
-    if(!window.opener||!parentOrigin||!nonce)return;
-    window.opener.postMessage(Object.assign({channel:CHANNEL,type:type,nonce:nonce},extra||{}),parentOrigin);
+  const CHANNEL = 'SMAI_FACE_BRIDGE_V1';
+
+  const MODEL_URL =
+    'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+
+  const statusEl = document.getElementById('status');
+  const startBtn = document.getElementById('start');
+  const cancelBtn = document.getElementById('cancel');
+  const cameraEl = document.getElementById('camera');
+  const video = document.getElementById('video');
+
+  let nonce = null;
+  let parentOrigin = null;
+  let purpose = null;
+
+  let busy = false;
+  let stream = null;
+  let modelsReady = false;
+  let modelPromise = null;
+  let finished = false;
+
+  function setStatus(message){
+    statusEl.textContent = message;
   }
+
+  function stopCamera(){
+    if(stream){
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+    }
+
+    video.srcObject = null;
+    cameraEl.style.display = 'none';
+  }
+
+  function send(type, extra){
+    if(!window.opener || !parentOrigin || !nonce) return;
+
+    window.opener.postMessage(
+      Object.assign({
+        channel: CHANNEL,
+        type: type,
+        nonce: nonce
+      }, extra || {}),
+      parentOrigin
+    );
+  }
+
+  // Memuat model satu kali dan menggunakan kembali jika diperlukan.
   async function loadModels(){
-    if(modelsReady)return;
-    if(modelPromise)return modelPromise;
-    modelPromise=(async()=>{
-      if(!window.faceapi)throw new Error('Pustaka pengenalan wajah gagal dimuat. Periksa koneksi internet.');
+
+    if(modelsReady) return;
+
+    if(modelPromise) return modelPromise;
+
+    modelPromise = (async function(){
+
+      if(!window.faceapi){
+        throw new Error(
+          'Pustaka pengenalan wajah gagal dimuat. Periksa koneksi internet.'
+        );
+      }
+
       await Promise.all([
         faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
         faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
         faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
       ]);
-      modelsReady=true;
+
+      modelsReady = true;
+
     })();
-    try{await modelPromise;}catch(err){modelPromise=null;throw err;}
+
+    try{
+      await modelPromise;
+    }catch(err){
+      modelPromise = null;
+      throw err;
+    }
   }
-  window.addEventListener('message',function(event){
-    if(!window.opener||event.source!==window.opener)return;
-    const data=event.data||{};
-    if(data.channel!==CHANNEL||data.type!=='INIT'||typeof data.nonce!=='string'||!data.nonce)return;
-    if(data.purpose!=='register'&&data.purpose!=='attendance')return;
-    nonce=data.nonce;parentOrigin=event.origin;purpose=data.purpose;
-    setStatus(purpose==='register'?'Terhubung. Tekan tombol untuk mendaftarkan wajah.':'Terhubung. Tekan tombol untuk memindai wajah sebelum absensi.');
-    startBtn.disabled=false;
+
+  // Membuka kamera.
+  async function openCamera(){
+
+    if(!navigator.mediaDevices ||
+       !navigator.mediaDevices.getUserMedia){
+
+      throw new Error(
+        'Browser tidak mendukung kamera. Gunakan Chrome melalui HTTPS.'
+      );
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: 'user',
+        width: { ideal: 640 },
+        height: { ideal: 480 }
+      }
+    });
+
+    video.srcObject = stream;
+    cameraEl.style.display = 'block';
+
+    if(video.readyState < 2){
+      await new Promise((resolve, reject) => {
+
+        video.onloadedmetadata = resolve;
+
+        video.onerror = function(){
+          reject(
+            new Error('Video kamera tidak dapat dibuka.')
+          );
+        };
+
+      });
+    }
+
+    await video.play();
+  }
+
+  // Menerima komunikasi dari Portal Guru.
+  window.addEventListener('message', function(event){
+
+    if(!window.opener || event.source !== window.opener) return;
+
+    const data = event.data || {};
+
+    if(
+      data.channel !== CHANNEL ||
+      data.type !== 'INIT' ||
+      typeof data.nonce !== 'string' ||
+      !data.nonce
+    ){
+      return;
+    }
+
+    if(
+      data.purpose !== 'register' &&
+      data.purpose !== 'attendance'
+    ){
+      return;
+    }
+
+    nonce = data.nonce;
+    parentOrigin = event.origin;
+    purpose = data.purpose;
+
+    setStatus(
+      purpose === 'register'
+        ? 'Terhubung. Tekan tombol untuk mendaftarkan wajah.'
+        : 'Terhubung. Tekan tombol untuk memindai wajah sebelum absensi.'
+    );
+
+    startBtn.disabled = false;
+
     send('READY');
   });
 
-  startBtn.addEventListener('click',async function(){
-    if(busy||finished||!nonce)return;
-    busy=true;startBtn.disabled=true;startBtn.textContent='Menyiapkan kamera...';
+  // Proses pemindaian wajah.
+  startBtn.addEventListener('click', async function(){
+
+    if(busy || finished || !nonce) return;
+
+    busy = true;
+    startBtn.disabled = true;
+    startBtn.textContent = 'Menyiapkan kamera...';
+
     try{
-      setStatus('Memuat model pengenalan wajah...');
-      await loadModels();
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Browser tidak mendukung kamera. Gunakan Chrome melalui HTTPS.');
-      setStatus('Meminta izin kamera...');
-      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
-      video.srcObject=stream;cameraEl.style.display='block';
-      await new Promise((resolve,reject)=>{if(video.readyState>=2)return resolve();video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('Video kamera tidak dapat dibuka.'));});
-      await video.play();
-      setStatus('Posisikan wajah di tengah kamera. Pemindaian dilakukan satu kali...');
-      await new Promise(resolve=>setTimeout(resolve,900));
-      const result=await faceapi.detectSingleFace(video,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.5})).withFaceLandmarks().withFaceDescriptor();
-      if(!result)throw new Error('Wajah belum terdeteksi. Posisikan wajah di tengah kamera dan coba lagi.');
-      const descriptor=Array.from(result.descriptor);
-      stopCamera();finished=true;
-      setStatus('Pemindaian berhasil. Mengirim hasil ke Portal Guru...');
-      send('RESULT',{ok:true,descriptor:descriptor,purpose:purpose});
-      startBtn.textContent='Pemindaian Selesai';
-      setTimeout(()=>{setStatus('Hasil pemindaian sudah dikirim. Silakan kembali ke Portal Guru.');},500);
+
+      setStatus(
+        'Menyiapkan kamera dan model pengenalan wajah...'
+      );
+
+      /*
+       * PERCEPATAN:
+       * Kamera dan model dimuat bersamaan,
+       * tidak menunggu satu proses selesai terlebih dahulu.
+       */
+      await Promise.all([
+        loadModels(),
+        openCamera()
+      ]);
+
+      setStatus(
+        'Posisikan wajah di tengah kamera. Sedang memindai...'
+      );
+
+      // Beri browser kesempatan menampilkan video.
+      await new Promise(resolve => {
+        requestAnimationFrame(resolve);
+      });
+
+      /*
+       * Ukuran input 224 lebih ringan daripada 320.
+       * Tetap menggunakan landmark dan descriptor
+       * agar hasil template wajah tetap tersedia.
+       */
+      const result = await faceapi
+        .detectSingleFace(
+          video,
+          new faceapi.TinyFaceDetectorOptions({
+            inputSize: 224,
+            scoreThreshold: 0.5
+          })
+        )
+        .withFaceLandmarks()
+        .withFaceDescriptor();
+
+      if(!result){
+        throw new Error(
+          'Wajah belum terdeteksi. Posisikan wajah di tengah kamera dan coba lagi.'
+        );
+      }
+
+      const descriptor = Array.from(result.descriptor);
+
+      stopCamera();
+
+      finished = true;
+
+      setStatus(
+        'Pemindaian berhasil. Mengirim hasil ke Portal Guru...'
+      );
+
+      send('RESULT', {
+        ok: true,
+        descriptor: descriptor,
+        purpose: purpose
+      });
+
+      startBtn.textContent = 'Pemindaian Selesai';
+
+      setTimeout(function(){
+        setStatus(
+          'Hasil pemindaian sudah dikirim. Silakan kembali ke Portal Guru.'
+        );
+      }, 500);
+
     }catch(err){
-      stopCamera();busy=false;startBtn.disabled=false;startBtn.textContent='Coba Pemindaian Lagi';
-      const message=(err&&err.message)?err.message:'Pemindaian wajah gagal.';
-      setStatus(message);send('ERROR',{message:message});
+
+      stopCamera();
+
+      busy = false;
+      startBtn.disabled = false;
+      startBtn.textContent = 'Coba Pemindaian Lagi';
+
+      const message = err && err.message
+        ? err.message
+        : 'Pemindaian wajah gagal.';
+
+      setStatus(message);
+
+      send('ERROR', {
+        message: message
+      });
     }
+
   });
-  cancelBtn.addEventListener('click',function(){stopCamera();if(nonce)send('CANCEL');window.close();});
-  window.addEventListener('beforeunload',stopCamera);
-  if(!window.opener){setStatus('Halaman ini harus dibuka melalui tombol kamera di Portal Guru. Jangan dibuka langsung dari alamat GitHub.');}
+
+  // Tombol tutup.
+  cancelBtn.addEventListener('click', function(){
+
+    stopCamera();
+
+    if(nonce){
+      send('CANCEL');
+    }
+
+    window.close();
+  });
+
+  window.addEventListener('beforeunload', stopCamera);
+
+  if(!window.opener){
+    setStatus(
+      'Halaman ini harus dibuka melalui tombol kamera di Portal Guru. Jangan dibuka langsung dari alamat GitHub.'
+    );
+  }
+
 })();
 </script>
+
 </body>
 </html>
